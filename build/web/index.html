@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Veterinaria Huellitas</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 300px; }
+        h2 { text-align: center; color: #333; }
+        input { width: 100%; padding: 8px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn-save { background-color: #28a745; color: white; border: none; cursor: pointer; font-weight: bold; }
+        .btn-save:hover { background-color: #218838; }
+        .btn-view { background-color: #007bff; color: white; text-decoration: none; display: block; text-align: center; padding: 8px; border-radius: 4px; margin-top: 10px; font-size: 14px; }
+        .btn-view:hover { background-color: #0069d9; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Registro de Empleado</h2>
+    
+    <form action="Controlador" method="POST">
+        <label>Nombre</label>
+        <input type="text" name="txtNombre" placeholder="Ej: Juan" required>
+        
+        <label>Apellido</label>
+        <input type="text" name="txtApellido" placeholder="Ej: Pérez" required>
+        
+        <label>Usuario</label>
+        <input type="text" name="txtUsuario" placeholder="jperez123" required>
+        
+        <label>Contraseña</label>
+        <input type="password" name="txtPassword" required>
+        
+        <input type="submit" name="btnAccion" value="Guardar" class="btn-save">
+    </form>
+    
+    <a href="Controlador?accion=listar" class="btn-view">Ver Lista de Empleados</a>
+</div>
+
+</body>
+</html>
