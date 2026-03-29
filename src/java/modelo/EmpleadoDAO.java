@@ -27,7 +27,9 @@ public class EmpleadoDAO {
                 em.setPasswordHash(rs.getString("password_hash"));
                 lista.add(em);
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) { 
+            e.printStackTrace(); 
+        }
         return lista;
     }
 
@@ -41,24 +43,29 @@ public class EmpleadoDAO {
             ps.setString(3, emp.getUsuario());
             ps.setString(4, emp.getPasswordHash());
             ps.executeUpdate();
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) { 
+            e.printStackTrace(); 
+        }
     }
 
     public Empleado listarId(int id) {
         Empleado emp = new Empleado();
-        String sql = "SELECT * FROM empleado WHERE id_empleado=" + id;
+        String sql = "SELECT * FROM empleado WHERE id_empleado = ?";
         try {
             con = cn.getConnection();
             ps = con.prepareStatement(sql);
+            ps.setInt(1, id);
             rs = ps.executeQuery();
-            while (rs.next()) {
+            if (rs.next()) {
                 emp.setId(rs.getInt("id_empleado"));
                 emp.setNombre(rs.getString("nombre"));
                 emp.setApellido(rs.getString("apellido"));
                 emp.setUsuario(rs.getString("usuario"));
                 emp.setPasswordHash(rs.getString("password_hash"));
             }
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) { 
+            e.printStackTrace(); 
+        }
         return emp;
     }
 
@@ -73,15 +80,20 @@ public class EmpleadoDAO {
             ps.setString(4, emp.getPasswordHash());
             ps.setInt(5, emp.getId());
             ps.executeUpdate();
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) { 
+            e.printStackTrace(); 
+        }
     }
 
     public void eliminarEmpleado(int id) {
-        String sql = "DELETE FROM empleado WHERE id_empleado=" + id;
+        String sql = "DELETE FROM empleado WHERE id_empleado = ?";
         try {
             con = cn.getConnection();
             ps = con.prepareStatement(sql);
+            ps.setInt(1, id);
             ps.executeUpdate();
-        } catch (SQLException e) { e.printStackTrace(); }
+        } catch (SQLException e) { 
+            e.printStackTrace(); 
+        }
     }
 }
